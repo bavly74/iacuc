@@ -1,0 +1,13 @@
+{
+    "name": "CommunitySector",
+    "alias": "communitysector",
+    "description": "",
+    "keywords": [],
+    "order": 0,
+    "providers": [
+        "Modules\\CommunitySector\\Providers\\CommunitySectorServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

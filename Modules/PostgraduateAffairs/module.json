@@ -1,0 +1,13 @@
+{
+    "name": "PostgraduateAffairs",
+    "alias": "postgraduateaffairs",
+    "description": "",
+    "keywords": [],
+    "order": 0,
+    "providers": [
+        "Modules\\PostgraduateAffairs\\Providers\\PostgraduateAffairsServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

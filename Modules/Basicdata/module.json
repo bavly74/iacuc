@@ -1,0 +1,13 @@
+{
+    "name": "Basicdata",
+    "alias": "basicdata",
+    "description": "",
+    "keywords": [],
+    "order": 0,
+    "providers": [
+        "Modules\\Basicdata\\Providers\\BasicdataServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -1,0 +1,13 @@
+{
+    "name": "StudentsAffairs",
+    "alias": "studentsaffairs",
+    "description": "",
+    "keywords": [],
+    "order": 0,
+    "providers": [
+        "Modules\\StudentsAffairs\\Providers\\StudentsAffairsServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

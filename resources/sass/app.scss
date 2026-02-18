@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+
+.admission-tabs {
+    ul {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        @media (max-width: 768px) {
+            flex-direction: column;
+        }
+        li {
+            list-style: none;
+            display: inline-block;
+            background-color: #71186f;
+            @apply p-3 text-white capitalize rounded-tl-md rounded-tr-md mx-1 cursor-pointer transition-all;
+            @media (max-width: 768px) {
+                width: 100%;
+                @apply mx-0 my-1 rounded-none;
+            }
+            &.active {
+                @apply bg-black;
+            }
+            &:hover {
+                @apply transition-all bg-black;
+            }
+        }
+    }
+    .tab-details {
+        transition: 0.5s;
+        opacity: 0;
+        @apply hidden;
+        &.active {
+            transition: 0.5s;
+            opacity: 1;
+            @apply block;
+        }
+    }
+}
+
+.full-screen-img {
+    @apply mt-4;
+    @media (max-width: 768px) {
+        @apply mt-0;
+    }
+}
+
+.form-container {
+    @apply bg-white shadow-md py-5 px-5 rounded-md;
+    @media (max-width: 768px) {
+        width: 90% !important;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        box-shadow: none;
+        @apply border border-purple-700;
+    }
+}
+
+.sec-title-2 {
+    @apply text-left;
+    @media (max-width: 768px) {
+        @apply text-center;
+        h2 {
+            &::after {
+                left: 50% !important;
+                @apply transform -translate-x-2/4;
+            }
+        }
+    }
+}
+
+.contact-info img {
+    width: 80px;
+    height: 80px;
+    margin: auto;
+}
+
+.tw-text-center {
+    text-align: center;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    &::after {
+        @apply hidden;
+    }
+}
+
+[lang="en"] .side-menu {
+    ul {
+        max-height: 600px;
+        overflow-y: auto;
+        &::-webkit-scrollbar {
+            width: 5px;
+        }
+        &::-webkit-scrollbar-track {
+            background-color: #eee;
+        }
+        &::-webkit-scrollbar-thumb {
+            background-color: #dcdcdc;
+        }
+        li {
+            transition: 0.5s;
+            position: relative;
+            z-index: 1;
+            &.active {
+                color: #fff;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: var(--main--color);
+                    transition: 0.5s;
+                    z-index: -1;
+                }
+            }
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 0;
+                height: 100%;
+                background-color: var(--main--color);
+                transition: 0.5s;
+                z-index: -1;
+            }
+            &:hover {
+                transition: 0.5s;
+                color: #fff;
+            }
+            &:hover::after {
+                transition: 0.5s;
+                width: 100%;
+            }
+        }
+        li {
+            transition: 0.5s;
+            position: relative;
+            z-index: 1;
+            &::after {
+                content: "";
+                position: absolute;
+                right: 0;
+                top: 0;
+                width: 0;
+                height: 100%;
+                background-color: var(--main--color);
+                transition: 0.5s;
+                z-index: -1;
+            }
+
+            &:hover {
+                transition: 0.5s;
+                color: #fff;
+            }
+            &:hover::after {
+                transition: 0.5s;
+                width: 100%;
+            }
+        }
+    }
+}
+[lang="ar"] .side-menu {
+    ul {
+        max-height: 600px;
+        overflow-y: auto;
+        &::-webkit-scrollbar {
+            width: 5px;
+        }
+        &::-webkit-scrollbar-track {
+            background-color: #eee;
+        }
+        &::-webkit-scrollbar-thumb {
+            background-color: #dcdcdc;
+        }
+        li {
+            transition: 0.5s;
+            position: relative;
+            z-index: 1;
+            &.active {
+                color: #fff;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: var(--main--color);
+                    transition: 0.5s;
+                    z-index: -1;
+                }
+            }
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 0;
+                height: 100%;
+                background-color: var(--main--color);
+                transition: 0.5s;
+                z-index: -1;
+            }
+
+            &:hover {
+                transition: 0.5s;
+                color: #fff;
+            }
+            &:hover::after {
+                transition: 0.5s;
+                width: 100%;
+            }
+        }
+        li {
+            transition: 0.5s;
+            position: relative;
+            z-index: 1;
+            &::after {
+                content: "";
+                position: absolute;
+                right: 0;
+                top: 0;
+                width: 0;
+                height: 100%;
+                background-color: var(--main--color);
+                transition: 0.5s;
+                z-index: -1;
+            }
+
+            &:hover {
+                transition: 0.5s;
+                color: #fff;
+            }
+            &:hover::after {
+                transition: 0.5s;
+                width: 100%;
+            }
+        }
+    }
+}
+
+.tap {
+    display: none;
+    opacity: 0;
+    transition: 0.5s;
+    &.active {
+        transition: 0.5s;
+        opacity: 1;
+        display: block;
+    }
+}
+
+//
+.mr-2 {
+    margin-right: 0.5rem;
+}
+
+.details {
+    @media (max-width: 768px) {
+        @apply pl-2 pr-2 mt-5;
+    }
+    .hasContent {
+        @media (max-width: 768px) {
+            @apply mt-3;
+        }
+    }
+}
+
+// front
+
+.tabs {
+    .tab {
+        &.active {
+            @apply bg-red-600;
+            & > span {
+                @apply text-white;
+            }
+        }
+    }
+}
+
+.dir-rtl {
+    direction: rtl;
+}
+
+.dir-ltr {
+    direction: ltr;
+}
+
+.tw-text-center {
+    @apply text-center;
+}
+
+// imports
+
+@import "~animate.css/animate.min.css";
+
+@tailwind utilities;

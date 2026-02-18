@@ -1,0 +1,21 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+ */
+Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], function () {
+    Route::prefix('studentsaffairs')->group(function () {
+        Route::group(['has' => ['root', 'view_std']], function () {
+            Route::get('/', 'StudentsAffairsController@index')->name('dashboard.studentsaffairs');
+        });
+    });
+});
