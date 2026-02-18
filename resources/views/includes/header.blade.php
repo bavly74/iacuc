@@ -117,7 +117,7 @@
 
         <!-- Menu Start -->
         <div class="menu-area menu-sticky">
-            <div class="container">
+            <div class="container-fluid">
                 <div class="main-menu">
                     <div class="row">
                         <div class="col-sm-12">

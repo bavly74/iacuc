@@ -19848,11 +19848,11 @@ ul {
 .home2 .menu-area .main-menu {
     background: #111;
     position: absolute;
-    top: -30px;
+    top: 150px;
     border-radius: 0;
-    width: 1635px;
+    /* width: 1635px; */
     z-index: 999;
-    right: -229px;
+    right: 205px;
     /* max-width: 1178px; */
     margin: 0 auto;
 }
