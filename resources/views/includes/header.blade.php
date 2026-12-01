@@ -63,7 +63,7 @@
         <div class="rs-header-top">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-4 col-md-12 align-self-center ar:text-right">
+                    <div class="col-lg-6 col-md-12 align-self-center ar:text-right">
                         <div class="logo-area">
                             @if(App::getLocale() == 'ar')
                             <span class="font-bold ar:pr-4">
@@ -80,7 +80,7 @@
                             @endif
                         </div>
                     </div>
-                    <div class="col-lg-8 col-md-12 align-self-center">
+                    <div class="col-lg-6 col-md-12 align-self-center">
                         <div class="row justify-content-end">
                             <div class="col-sm-4">
                                 <div class="header-contact">

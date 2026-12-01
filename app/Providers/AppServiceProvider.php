@@ -97,7 +97,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
                \Illuminate\Support\Facades\URL::forceScheme('https');
-        \Illuminate\Support\Facades\URL::forceRootUrl('https://www.asu.edu.eg/wrc');
+        \Illuminate\Support\Facades\URL::forceRootUrl('https://www.asu.edu.eg/IACUC');
     }
 	
 

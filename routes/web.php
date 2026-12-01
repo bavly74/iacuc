@@ -53,7 +53,12 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('/postgraduateResults/result', function () {
         return redirect()->route('results.index');
     });
+
+    Route::get('animal-care-application','AnimalCareController@index')->name('animal-care-application.index') ;
+
+
 });
+    Route::get('/get-departments/{faculty}','AnimalCareController@getDepartments')->name('animal-care-application.getDepartments') ;
 
 Route::prefix('dashboard')->group(function () {
     Auth::routes(['register' => 'false']);
