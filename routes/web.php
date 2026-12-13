@@ -56,6 +56,9 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
 
     Route::get('animal-care-application','AnimalCareController@index')->name('animal-care-application.index') ;
 
+    Route::get('animal-care-application-v2', 'AnimalCareController@index')
+    ->name('animal-care-application.v2');
+
 
 });
     Route::get('/get-departments/{faculty}','AnimalCareController@getDepartments')->name('animal-care-application.getDepartments') ;

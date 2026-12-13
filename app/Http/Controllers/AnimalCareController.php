@@ -7,10 +7,18 @@ use App\Faculty ;
 use App\Department ;
 class AnimalCareController extends Controller
 {
-    public function index() {
-        $faculties = Faculty::all() ;
-        return view('animal-care-form.index',['faculties'=>$faculties]);
-    }
+    public function index()
+{
+    $faculties = Faculty::all();
+
+    $view = request()->routeIs('animal-care-application.v2')
+        ? 'animal-care-form.index-v2'
+        : 'animal-care-form.index';
+
+    return view($view, [
+        'faculties' => $faculties
+    ]);
+}
 
     public function getDepartments(Faculty $faculty) {
         dd($faculty) ;
