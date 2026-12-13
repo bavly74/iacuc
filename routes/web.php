@@ -54,9 +54,9 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
         return redirect()->route('results.index');
     });
 
-    Route::get('animal-care-application','AnimalCareController@index')->name('animal-care-application.index') ;
+    Route::get('animal-care-application-v2','AnimalCareController@index')->name('animal-care-application.index') ;
 
-    Route::get('animal-care-application-v2', 'AnimalCareController@index')
+    Route::get('animal-care-application', 'AnimalCareController@index')
     ->name('animal-care-application.v2');
 
     Route::post('animal-care-application-v2', 'AnimalCareController@store')
