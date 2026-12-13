@@ -293,4 +293,12 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
             Route::post('/update/{id}', 'BlocksController@update')->where('id', '[0-9]+')->name('blocks.update');
         });
     });
+
+    Route::prefix('animal-care')->group(function () {
+        Route::group(['has' => ['root', 'animal_care_view']], function () {
+            Route::get('/index', 'AnimalCareController@index')->name('animal-care.index');
+            Route::get('/show/{id}', 'AnimalCareController@show')->where('id', '[0-9]+')->name('animal-care.show');
+            Route::post('/status/{id}', 'AnimalCareController@updateStatus')->where('id', '[0-9]+')->name('animal-care.updateStatus');
+        });
+    });
 });

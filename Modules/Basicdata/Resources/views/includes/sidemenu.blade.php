@@ -18,6 +18,27 @@
                         </div>
                     </a>
                 </li>
+                @checkfor(['root' , 'animal_care_view'])
+                <li class="{{ request()->routeIs('animal-care.*') ? 'active open' : '' }}">
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fas fa-paw" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title"> Animal Care </span><i class="icon-arrow"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <ul class="sub-menu">
+                        <li class="{{ request()->routeIs('animal-care.index') ? 'active' : '' }}">
+                            <a href="{{ route('animal-care.index') }}">
+                                View All
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                @endcheckfor
                 @checkfor(['root' , 'slider_view'])
                 <li>
                     <a href="javascript:void(0)">
