@@ -178,7 +178,13 @@ document.addEventListener('DOMContentLoaded', () => {
 //get Departments
 $('#faculty').on('change', function() {
     var faculty = $(this).val();
-    var departmentsUrl = $(this).data('departments-url') || '/get-departments';
+    var rawDepartmentsUrl = $(this).data('departments-url') || '/get-departments';
+    var departmentsUrl = rawDepartmentsUrl;
+    try {
+        departmentsUrl = new URL(rawDepartmentsUrl, window.location.origin).pathname.replace(/\/+$/, '');
+    } catch (e) {
+        departmentsUrl = String(rawDepartmentsUrl).replace(/\/+$/, '');
+    }
 
     if (!faculty) {
         $('#department').html('<option value="">Choose Department</option>');

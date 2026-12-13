@@ -140,7 +140,7 @@
                 <div class="row mt-3">
                     <div class="form-group col-6 mb-3">
                         <label>Faculty *</label>
-                        <select data-required="true" name="faculty_id" id="faculty" data-departments-url="{{ url('/get-departments') }}" class="form-control" >
+                        <select data-required="true" name="faculty_id" id="faculty" data-departments-url="{{ parse_url(url('/get-departments'), PHP_URL_PATH) }}" class="form-control" >
                             <option value="">Choose Faculty</option>
                             @foreach($faculties as $faculty) 
                                 <option value="{{$faculty->id}}">{{$faculty->name_english}}</option>

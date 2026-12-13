@@ -96,9 +96,14 @@ class AppServiceProvider extends ServiceProvider
             $view->with('gallery', Gallery::get());
         });
 
-        if (!in_array(request()->getHost(), ['iacuc.test', 'localhost', '127.0.0.1'], true) && $this->app->environment('production')) {
+        $forwardedHost = request()->headers->get('X-Forwarded-Host');
+        $rawHost = $forwardedHost ? trim(explode(',', $forwardedHost)[0]) : request()->getHost();
+        $host = preg_replace('/:\d+$/', '', (string) $rawHost);
+
+        if (!in_array($host, ['iacuc.test', 'localhost', '127.0.0.1'], true) && $this->app->environment('production')) {
+            $rootHost = in_array($host, ['asu.edu.eg', 'www.asu.edu.eg'], true) ? $host : 'www.asu.edu.eg';
             \Illuminate\Support\Facades\URL::forceScheme('https');
-            \Illuminate\Support\Facades\URL::forceRootUrl('https://www.asu.edu.eg/IACUC');
+            \Illuminate\Support\Facades\URL::forceRootUrl('https://' . $rootHost . '/IACUC');
         }
     }
 	
