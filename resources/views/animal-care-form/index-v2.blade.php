@@ -5,7 +5,6 @@
 <link rel="stylesheet" href="{{ asset('/css/app.css') }}">
 <link rel="stylesheet" href="{{ asset('css/iacuc-modern.css') }}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.1.1/dist/css/intlTelInput.css">
-<link rel="stylesheet" href="{{ asset('css/iacuc-modern.css') }}">
 @endsection
 
 @section('content')
@@ -39,10 +38,10 @@
     @endif
     <div class="form-container mx-auto">
        
-        <form id="multiStepForm" style="direction:ltr" method="POST" action="#" enctype="multipart/form-data">
+        <form id="multiStepForm" style="direction:ltr" method="POST" action="{{ route('animal-care-application.store') }}" enctype="multipart/form-data">
             @csrf
             <div class="iacuc-layout">
-<aside class="iacuc-sidebar" aria-label="Application steps"><div class="iacuc-progress"><small id="iacuc-progress-label">Step 1 of 9</small><progress id="iacuc-progress" value="1" max="9"></progress></div>
+<aside class="iacuc-sidebar" aria-label="Application steps"><div class="iacuc-progress"><small id="iacuc-progress-label">Step 1 of 11</small><progress id="iacuc-progress" value="1" max="11"></progress></div>
 <!-- Step Indicators -->
             <div class="steps-container d-flex justify-content-center align-items-center mb-4" style="direction:ltr;">
                 <div class="step-item active step">
@@ -93,6 +92,18 @@
                     <div class="step-circle">9</div>
                     <div class="step-label">Research Risks</div>
                 </div>
+
+                <div class="step-line"></div>
+                <div class="step-item step">
+                    <div class="step-circle">10</div>
+                    <div class="step-label">Attachments</div>
+                </div>
+
+                <div class="step-line"></div>
+                <div class="step-item step">
+                    <div class="step-circle">11</div>
+                    <div class="step-label">Review &amp; Payment</div>
+                </div>
             </div>
 
 </aside><main class="iacuc-panel" aria-label="Application details">
@@ -129,7 +140,7 @@
                 <div class="row mt-3">
                     <div class="form-group col-6 mb-3">
                         <label>Faculty *</label>
-                        <select data-required="true" name="faculty_id" id="faculty" class="form-control" >
+                        <select data-required="true" name="faculty_id" id="faculty" data-departments-url="{{ url('/get-departments') }}" class="form-control" >
                             <option value="">Choose Faculty</option>
                             @foreach($faculties as $faculty) 
                                 <option value="{{$faculty->id}}">{{$faculty->name_english}}</option>
@@ -155,7 +166,7 @@
                 <div class="row">
                     <div class="form-group col-6 mb-3">
                         <label>University *</label>
-                        <input data-required="true" value="{{old('university')}}" type="text" class="form-control" name="email" >
+                        <input data-required="true" value="{{old('university')}}" type="text" class="form-control" name="university" >
                         @error('university')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
@@ -172,7 +183,7 @@
                 </div>
                 <div class="row" >
                     <div class="form-group col-6 mb-3">
-                        <label>Email *</label>
+                        <label>Institutional Email *</label>
                         <input data-required="true" type="email" value="{{old('email')}}" class="form-control" name="email" >
                             @error('email')
                                 <span class="text-danger">{{ $message }}</span>
@@ -182,7 +193,7 @@
                     <div class="form-group col-6 mb-3">
                         <label>Phone number *</label>
                         <input data-required="true" type="text" value="{{old('mobile')}}" class="form-control" name="mobile" >
-                            @error('email')
+                            @error('mobile')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
                     </div>
@@ -348,6 +359,7 @@
 
                 <div class="row">
                     <div class="form-group col-12 mb-3">
+                        <h2>Scientific importance & validity:</h2>
                         <label>Why the study cannot be carried out with non-animal alternatives? *</label>
                         <textarea name="scientific_importance" class="form-control" data-required="true"></textarea>
                         @error('scientific_importance')
@@ -364,19 +376,19 @@
                         data-required="true"
                         class="form-control"
                         >
-                        <option value="Pharmacology">Pharmacology</option>
+                        <option value="">Choose Subject Area</option>
+                        <option value="Behavior">Behavior</option>
                         <option value="Biochemistry">Biochemistry</option>
-                        <option value="Cell_Biology">Cell Biology</option>
+                        <option value="Cell Biology">Cell Biology</option>
                         <option value="Neurobiology">Neurobiology</option>
-                        <option value="Toxicology">Toxicology</option>
+                        <option value="Ecology">Ecology</option>
                         <option value="Genetics">Genetics</option>
-                        <option value="Molecular_biology">Molecular biology</option>
-                        <option value="Cancer_Biology">Cancer Biology</option>
-                        <option value="Drug_Discovery">Drug Discovery</option>
+                        <option value="Molecular biology">Molecular biology</option>
+                        <option value="Cancer Biology">Cancer Biology</option>
+                        <option value="Drug Discovery">Drug Discovery</option>
                         <option value="Immunology">Immunology</option>
                         <option value="Parasitology">Parasitology</option>
-                        <option value="Behavior">Behavior</option>
-                        <option value="Microbial_Infection">Microbial Infection</option>
+                        <option value="Microbial Infection">Microbial Infection</option>
                         <option value="Biomaterials">Biomaterials</option>
                         <option value="Physiology">Physiology</option>
                         <option value="Others">Others</option>
@@ -548,7 +560,7 @@
                     </div>
 
                     <div class="form-group col-6 mb-3">
-                        <label>Number of animals / groups *</label>
+                        <label>Number of animals / group *</label>
                         <input type="number" name="animals_number" class="form-control" data-required="true">
                         @error('animals_number')
                             <span class="text-danger">{{ $message }}</span>
@@ -573,7 +585,7 @@
                             @enderror
                     </div>
                     <div class="form-group col-4 mb-3">
-                        <label>Minimum required For Calculation *</label>
+                        <label>Minimum required For Sample Size *</label>
                             <input type="text" name="minimum_calculation" data-required="true" class="form-control">
                             @error('minimum_calculation')
                                 <span class="text-danger">{{ $message }}</span>
@@ -992,7 +1004,7 @@
                 <div class="row">
                     <div class="form-group col-12 mb-3">
                         <label>Does this experiment pose any health risk to staff or other animals? *</label>
-                        <input type="radio" name="health_risk" class="form-check-label" value="0" id="health_risk_yes">
+                        <input type="radio" name="health_risk" class="form-check-label" value="1" id="health_risk_yes">
                         <label for="health_risk_yes">Yes</label>
                         <input type="radio" name="health_risk" class="form-check-label" value="0" id="health_risk_no">
                         <label for="health_risk_no">No</label>
@@ -1153,7 +1165,7 @@
                         </div>
 
                         <div class="form-group col-md-5 mb-3">
-                            <label>How to deal *</label>
+                            <label>How to deal with it*</label>
                             <textarea name="hazardous_chemicals[0][how_to_deal]"
                                     class="form-control"
                                     data-required="true"></textarea>
@@ -1287,10 +1299,113 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-success">Submit</button>
+                <button type="button" class="btn btn-primary next-step">Next: Attachments</button>
 
                 <button type="button" class="btn btn-secondary prev-step">Previous</button>
 
+            </div>
+
+            <div class="form-step" data-step="9">
+                <h2 class="mb-3">Attachments</h2>
+                <p>Upload supporting documents for your application. Documents already uploaded in earlier sections will be retained.</p>
+
+                <div class="iacuc-upload-grid">
+                    <div class="form-group iacuc-upload-card">
+                        <label for="iacuc_file_research_attachment">Research Protocol / Proposal *</label>
+                        <input
+                            type="file"
+                            class="form-control iacuc-upload"
+                            id="iacuc_file_research_attachment"
+                            name="research_attachment"
+                            accept=".pdf,.doc,.docx"
+                            data-required="true"
+                        >
+                        <small>Required — PDF or Word file</small>
+                        <div class="iacuc-file-list" aria-live="polite"></div>
+                        @error('research_attachment')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div class="form-group iacuc-upload-card">
+                        <label for="iacuc_file_other_attachment">Supporting / Other Documents (optional)</label>
+                        <input
+                            type="file"
+                            class="form-control iacuc-upload"
+                            id="iacuc_file_other_attachment"
+                            name="other_attachment"
+                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                        >
+                        <small>Optional — PDF, Word, or image file</small>
+                        <div class="iacuc-file-list" aria-live="polite"></div>
+                        @error('other_attachment')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-secondary prev-step">Previous</button>
+                <button type="button" class="btn btn-primary next-step">Next: Review &amp; Payment</button>
+            </div>
+
+            <div class="form-step" data-step="10">
+                <h2 tabindex="-1" class="mb-3">Review &amp; Payment</h2>
+                <p>Please verify your information before submitting. Select <strong>Edit section</strong> to update any part of your application.</p>
+
+                <div id="iacuc-review-sections"></div>
+
+                <section class="iacuc-payment-card" aria-labelledby="iacuc-payment-title">
+                    <h5 id="iacuc-payment-title">Choose Payment Fee *</h5>
+                    <div class="iacuc-payment-options" role="radiogroup" aria-labelledby="iacuc-payment-title">
+                        @php $amountMatched = false; @endphp
+                        @foreach(config('iacuc.payment_options') as $key => $option)
+                            @php
+                                $isChecked = !$amountMatched && old('amount') !== null && (float) old('amount') === (float) $option['amount'];
+                                if ($isChecked) {
+                                    $amountMatched = true;
+                                }
+                            @endphp
+                            <label class="iacuc-payment-option" for="payment_option_{{ $key }}">
+                                <span class="iacuc-payment-option-main">
+                                    <input
+                                        type="radio"
+                                        name="amount"
+                                        id="payment_option_{{ $key }}"
+                                        value="{{ $option['amount'] }}"
+                                        data-label="{{ $option['label'] }}"
+                                        data-price-label="{{ $option['price_label'] }}"
+                                        {{ $isChecked ? 'checked' : '' }}
+                                    >
+                                    <span>{{ $option['label'] }}</span>
+                                </span>
+                                <span class="iacuc-payment-price">{{ $option['price_label'] }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+
+                    @error('amount')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+
+                    <div class="iacuc-payment-row">
+                        <span>Selected category</span>
+                        <strong id="iacuc-selected-category" dir="rtl">Please choose a fee category above</strong>
+                    </div>
+                    <div class="iacuc-payment-row">
+                        <span>Application fee</span>
+                        <strong id="iacuc-selected-fee" dir="rtl">Not selected</strong>
+                    </div>
+                </section>
+
+                <div class="iacuc-declaration">
+                    <label for="iacuc-confirm">
+                        <input type="checkbox" id="iacuc-confirm" data-required="true">
+                        I confirm that the information provided is accurate and complete.
+                    </label>
+                </div>
+
+                <button type="button" class="btn btn-secondary prev-step">Previous</button>
+                <button type="submit" class="btn btn-success" disabled>Submit &amp; Proceed to Payment</button>
             </div>
 
 </main></div>
@@ -1301,7 +1416,7 @@
 
 @section('js')
 <script type="text/javascript" src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
-<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
 <script src="{{asset('js/animal-care.js')}}"></script>
 <script src="{{ asset('js/iacuc-modern.js') }}"></script>
+<script src="{{ asset('js/iacuc-review.js') }}"></script>
 @endsection

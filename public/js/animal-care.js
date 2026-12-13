@@ -178,17 +178,22 @@ document.addEventListener('DOMContentLoaded', () => {
 //get Departments
 $('#faculty').on('change', function() {
     var faculty = $(this).val();
-    var base_url = "{{ url('/') }}";
+    var departmentsUrl = $(this).data('departments-url') || '/get-departments';
+
+    if (!faculty) {
+        $('#department').html('<option value="">Choose Department</option>');
+        return;
+    }
 
     $.ajax({
-            url: '/departments/' + faculty,
+            url: departmentsUrl + '/' + faculty,
             method: 'GET',
             success: function (response) {
 
                 let options = '<option value="">Choose Department</option>';
 
                 $.each(response, function (index, department) {
-                    options += `<option value="${department.id}">${department.name}</option>`;
+                    options += `<option value="${department.id}">${department.name_english}</option>`;
                 });
 
                 $('#department').html(options);
@@ -305,12 +310,16 @@ $('input[name="perform_euthanasia"]').on('change', function () {
 
     if ($(this).val() == '1') {
         $('#euthanasia_procedures').removeClass('d-none');
-        $('#method').attr('data-required', 'true');
+        $('#euthanasia_method').attr('data-required', 'true');
     } else {
         $('#euthanasia_procedures').addClass('d-none');
         $('#chemical_procedures').addClass('d-none');
         $('#physical_procedures').addClass('d-none');
-        $('#method')
+        $('#other_chemical_method').addClass('d-none');
+        $('#euthanasia_method')
+            .removeAttr('data-required')
+            .val('');
+        $('input[name="drug"], input[name="dose"], input[name="route"], input[name="other_chemical_method"], textarea[name="physical_method_description"]')
             .removeAttr('data-required')
             .val('');
     }
@@ -325,21 +334,22 @@ $('#euthanasia_method').on('change', function() {
 
     if (euthanasia_method == "chemical_method") {
         $('#chemical_procedures').removeClass('d-none');
-        $('.drug').attr('data-required', 'true');
-        $('.dose').attr('data-required', 'true');
-        $('.route').attr('data-required', 'true');
+        $('#physical_procedures').addClass('d-none');
+        $('input[name="drug"], input[name="dose"], input[name="route"]').attr('data-required', 'true');
+        $('textarea[name="physical_method_description"]').removeAttr('data-required').val('');
+    } else if (euthanasia_method == "physical_method") {
+        $('#chemical_procedures').addClass('d-none');
+        $('#other_chemical_method').addClass('d-none');
+        $('#physical_procedures').removeClass('d-none');
+        $('textarea[name="physical_method_description"]').attr('data-required', 'true');
+        $('input[name="drug"], input[name="dose"], input[name="route"], input[name="other_chemical_method"]')
+            .removeAttr('data-required')
+            .val('');
     } else {
         $('#chemical_procedures').addClass('d-none');
-        $('#physical_procedures').removeClass('d-none');
-        $('input[name=physical_method]').attr('data-required', 'true');
-
-        $('#drug')
-            .removeAttr('data-required')
-            .val('');
-        $('#dose')
-            .removeAttr('data-required')
-            .val('');
-        $('#route')
+        $('#other_chemical_method').addClass('d-none');
+        $('#physical_procedures').addClass('d-none');
+        $('input[name="drug"], input[name="dose"], input[name="route"], input[name="other_chemical_method"], textarea[name="physical_method_description"]')
             .removeAttr('data-required')
             .val('');
     }
@@ -349,9 +359,12 @@ $('#euthanasia_method').on('change', function() {
 //chemical methods
 $('#chemical_method').on('change', function() {
     var chemical_method = $(this).val();
-    if(chemical_method == 'other_method') {
+    if (chemical_method == 'other_method') {
         $('#other_chemical_method').removeClass('d-none');
         $('input[name="other_chemical_method"]').attr('data-required', 'true');
+    } else {
+        $('#other_chemical_method').addClass('d-none');
+        $('input[name="other_chemical_method"]').removeAttr('data-required').val('');
     }
 });
 ///////
@@ -495,10 +508,10 @@ $('input[name="research_involve_fieldwork"]').on('change', function () {
 
     if ($(this).val() == '1') {
         $('#where_fieldwork').removeClass('d-none');
-        $('textarea["name=where_fieldwork"]').attr('data-required', 'true');
+        $('input[name="where_fieldwork"]').attr('data-required', 'true');
     } else {
         $('#where_fieldwork').addClass('d-none');
-        $('textarea["name=where_fieldwork"]')
+        $('input[name="where_fieldwork"]')
             .removeAttr('data-required')
             .val('');
     }
@@ -507,15 +520,15 @@ $('input[name="research_involve_fieldwork"]').on('change', function () {
 //
 
 
-//research_involve_fieldwork
+//received_required_permission_fieldwork
 $('input[name="received_required_permission_fieldwork"]').on('change', function () {
 
     if ($(this).val() == '1') {
         $('#fieldwork_permission_attach').removeClass('d-none');
-        $('input["name=fieldwork_permission_attach"]').attr('data-required', 'true');
+        $('input[name="fieldwork_permission_attach"]').attr('data-required', 'true');
     } else {
         $('#fieldwork_permission_attach').addClass('d-none');
-        $('input["name=fieldwork_permission_attach"]')
+        $('input[name="fieldwork_permission_attach"]')
             .removeAttr('data-required')
             .val('');
     }

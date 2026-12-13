@@ -96,8 +96,10 @@ class AppServiceProvider extends ServiceProvider
             $view->with('gallery', Gallery::get());
         });
 
-               \Illuminate\Support\Facades\URL::forceScheme('https');
-        \Illuminate\Support\Facades\URL::forceRootUrl('https://www.asu.edu.eg/IACUC');
+        if (!in_array(request()->getHost(), ['iacuc.test', 'localhost', '127.0.0.1'], true) && $this->app->environment('production')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+            \Illuminate\Support\Facades\URL::forceRootUrl('https://www.asu.edu.eg/IACUC');
+        }
     }
 	
 

@@ -49,4 +49,52 @@ return [
         15 => 'Other Non-surgical procedures',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Application Fee / Payment Options (EGP)
+    |--------------------------------------------------------------------------
+    */
+    'payment_options' => [
+        'bachelor_protocol' => [
+            'label' => 'بروتوكول بحث لطلاب مرحلة البكالوريوس',
+            'amount' => 100,
+            'price_label' => '100 جنيه',
+        ],
+        'master_protocol' => [
+            'label' => 'بروتوكول بحث لطلاب مرحلة الماجستير',
+            'amount' => 200,
+            'price_label' => '200 جنيه',
+        ],
+        'phd_protocol' => [
+            'label' => 'بروتوكول بحث لطلاب مرحلة الدكتوراه',
+            'amount' => 400,
+            'price_label' => '400 جنيه',
+        ],
+        'unfunded_protocol' => [
+            'label' => 'بروتوكول بحث غير ممول',
+            'amount' => 500,
+            'price_label' => '500 جنيه',
+        ],
+        'internal_funded_project' => [
+            'label' => 'بروتوكول مشروع بحثى ممول من جهات داخليه',
+            'amount' => 1000,
+            'price_label' => '1000 جنيه',
+        ],
+        'approval_renewal' => [
+            'label' => 'طلب تجديد الموافقة',
+            'amount' => 500,
+            'price_label' => '500 جنيه',
+        ],
+        're_evaluation_appeal' => [
+            'label' => 'التظلم لاعادة تقييم البحث (للباحث المصري)',
+            'amount' => 100,
+            'price_label' => '100 جنيه',
+        ],
+        'training_courses' => [
+            'label' => 'رسوم حضور دورات تأهيلية فى مجال رعاية حيوانات التجارب (للباحث المصري)',
+            'amount' => 100,
+            'price_label' => '100 جنيه / الساعة',
+        ],
+    ],
+
 ];
