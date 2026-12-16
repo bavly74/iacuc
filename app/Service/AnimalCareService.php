@@ -62,7 +62,12 @@ class AnimalCareService
                     'email' => $data['email'],
                     'mobile' => $data['mobile'],
                     'research_attachment' => $uploaded['paths']['research_attachment'],
-                    'other_attachment' => $uploaded['paths']['other_attachment'],
+                    'previous_agreement_attachment' => $uploaded['paths']['previous_agreement_attachment'],
+                    'outside_asu_agreement_attachment' => $uploaded['paths']['outside_asu_agreement_attachment'],
+                    'agreement_attachment' => $uploaded['paths']['agreement_attachment'],
+                    'animal_house_agreement' => $uploaded['paths']['animal_house_agreement'],
+                    'renewal_request_attachment' => $uploaded['paths']['renewal_request_attachment'],
+                    'conflict_interest_attachment' => $uploaded['paths']['conflict_interest_attachment'],
                     'amount' => $data['amount'],
                 ]);
 
@@ -103,10 +108,17 @@ class AnimalCareService
             return $path;
         };
 
+        $isThesis = ($data['project_type'] ?? null) === 'thesis';
+
         return [
             'paths' => [
                 'research_attachment' => $save('research_attachment'),
-                'other_attachment' => $save('other_attachment'),
+                'previous_agreement_attachment' => $save('previous_agreement_attachment'),
+                'outside_asu_agreement_attachment' => $save('outside_asu_agreement_attachment'),
+                'agreement_attachment' => $save('agreement_attachment', $isThesis),
+                'animal_house_agreement' => $save('animal_house_agreement'),
+                'renewal_request_attachment' => $save('renewal_request_attachment'),
+                'conflict_interest_attachment' => $save('conflict_interest_attachment'),
                 'license_attach' => $save('license_attach', (int) $data['is_license_required'] === 1),
                 'fieldwork_permission_attach' => $save(
                     'fieldwork_permission_attach',

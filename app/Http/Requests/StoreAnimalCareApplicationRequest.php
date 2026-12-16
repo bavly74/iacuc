@@ -34,6 +34,7 @@ class StoreAnimalCareApplicationRequest extends FormRequest
             && $this->input('chemical_method') === 'other_method';
 
         $isHazardousChemicalsUsed = (string) $this->input('hazardous_chemicals_used') === '1';
+        $isThesis = $this->input('project_type') === 'thesis';
 
         $allowedPainCategories = array_keys(config('iacuc.pain_categories', []));
         $allowedProcedures = array_keys(config('iacuc.procedures', []));
@@ -208,7 +209,44 @@ class StoreAnimalCareApplicationRequest extends FormRequest
 
             // Step 10: Attachments
             'research_attachment' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
-            'other_attachment' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png', 'max:10240'],
+            'previous_agreement_attachment' => [
+                Rule::requiredIf($isThesis),
+                'nullable',
+                'file',
+                'mimes:pdf,doc,docx,jpg,jpeg,png',
+                'max:10240',
+            ],
+            'outside_asu_agreement_attachment' => [
+                'nullable',
+                'file',
+                'mimes:pdf,doc,docx,jpg,jpeg,png',
+                'max:10240',
+            ],
+            'agreement_attachment' => [
+                Rule::requiredIf($isThesis),
+                'nullable',
+                'file',
+                'mimes:pdf,doc,docx,jpg,jpeg,png',
+                'max:10240',
+            ],
+            'animal_house_agreement' => [
+                'required',
+                'file',
+                'mimes:pdf,doc,docx,jpg,jpeg,png',
+                'max:10240',
+            ],
+            'conflict_interest_attachment' => [
+                'required',
+                'file',
+                'mimes:pdf,doc,docx,jpg,jpeg,png',
+                'max:10240',
+            ],
+            'renewal_request_attachment' => [
+                'nullable',
+                'file',
+                'mimes:pdf,doc,docx,jpg,jpeg,png',
+                'max:10240',
+            ],
 
             // Step 11: Payment Amount
             'amount' => ['required', 'numeric', Rule::in($allowedAmounts)],
@@ -222,6 +260,8 @@ class StoreAnimalCareApplicationRequest extends FormRequest
      */
     public function attributes()
     {
+        $isResearch = $this->input('project_type') === 'research';
+
         return [
             'faculty_id' => 'faculty',
             'department_id' => 'department',
@@ -238,8 +278,13 @@ class StoreAnimalCareApplicationRequest extends FormRequest
             'hazardous_chemicals.*.chemical_name' => 'chemical name',
             'hazardous_chemicals.*.chemical_risk' => 'chemical risk',
             'hazardous_chemicals.*.how_to_deal' => 'how to deal with chemical',
-            'research_attachment' => 'research protocol attachment',
-            'other_attachment' => 'supporting attachment',
+            'research_attachment' => $isResearch ? 'research copy attachment' : 'signed protocol attachment',
+            'previous_agreement_attachment' => 'previous ethics committee approvals attachment',
+            'outside_asu_agreement_attachment' => 'external administrative approval attachment',
+            'agreement_attachment' => 'department postgraduate council approval letter',
+            'animal_house_agreement' => 'animal house / department head approval attachment',
+            'conflict_interest_attachment' => $isResearch ? 'research participation consent form' : 'conflict of interest form',
+            'renewal_request_attachment' => 'renewal request attachment',
             'amount' => 'payment fee',
         ];
     }

@@ -541,3 +541,46 @@ $('input[name="received_required_permission_fieldwork"]').on('change', function 
 
 });
 //
+
+// Dynamic attachment labels, visibility, and required state based on project_type (thesis / research)
+function syncAttachmentsByProjectType() {
+    var projectType = $('select[name="project_type"]').val() === 'research' ? 'research' : 'thesis';
+    var $notice = $('#iacuc-attachments-type-notice');
+
+    if ($notice.length) {
+        var heading = $notice.attr('data-' + projectType + '-title');
+        if (heading) {
+            $notice.text(heading);
+        }
+    }
+
+    $('[data-attachment-card]').each(function () {
+        var $card = $(this);
+        var isVisible = $card.attr('data-' + projectType + '-visible') === '1';
+        var isRequired = isVisible && $card.attr('data-' + projectType + '-required') === '1';
+        var labelText = $card.attr('data-' + projectType + '-label') || '';
+        var fileHint = $card.attr('data-file-hint') || '';
+        var $input = $card.find('input[type="file"]');
+
+        $card.toggleClass('d-none', !isVisible);
+        $card.find('.iacuc-attachment-label-text').text(labelText);
+        $card.find('.iacuc-attachment-required-mark').text(isRequired ? ' *' : '');
+        $card.find('.iacuc-attachment-hint').text((isRequired ? 'Required' : 'Optional') + ' — ' + fileHint);
+
+        if (isRequired) {
+            $input.attr('data-required', 'true');
+        } else {
+            $input.removeAttr('data-required');
+            $card.find('.js-error').remove();
+        }
+
+        if (!isVisible) {
+            $input.val('');
+            $card.find('.iacuc-file-list').empty();
+            $card.find('.js-error').remove();
+        }
+    });
+}
+
+$('select[name="project_type"]').on('change', syncAttachmentsByProjectType);
+$(syncAttachmentsByProjectType);

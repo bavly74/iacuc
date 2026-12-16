@@ -97,4 +97,117 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Required & Optional Attachments by Project Type (thesis / research)
+    |--------------------------------------------------------------------------
+    */
+    'attachments' => [
+        'research_attachment' => [
+            'accept' => '.pdf,.doc,.docx',
+            'mimes' => 'pdf,doc,docx',
+            'file_hint' => 'PDF or Word file',
+            'thesis' => [
+                'visible' => true,
+                'required' => true,
+                'label' => 'صوره من البروتوكول انجليزي وعربي ( موقعه من المشرفين ) ويجب عدم وضع اي اختصارات في عنوان البحث.',
+            ],
+            'research' => [
+                'visible' => true,
+                'required' => true,
+                'label' => 'صوره من البحث ( يشمل صفحة العنوان وجميع اسماء الباحثين المشاركين ) ويجب عدم وضع اي اختصارات في عنوان البحث.',
+            ],
+        ],
+        'previous_agreement_attachment' => [
+            'accept' => '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+            'mimes' => 'pdf,doc,docx,jpg,jpeg,png',
+            'file_hint' => 'PDF, Word, or image file',
+            'thesis' => [
+                'visible' => true,
+                'required' => true,
+                'label' => 'أى موافقات سابقة من لجان اخلاقيات البحث العلمى بالداخل او الخارج',
+            ],
+            'research' => [
+                'visible' => true,
+                'required' => false,
+                'label' => 'أى موافقات سابقة من لجان اخلاقيات البحث العلمى بالداخل او الخارج (فى حالة التجديد)',
+            ],
+        ],
+        'outside_asu_agreement_attachment' => [
+            'accept' => '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+            'mimes' => 'pdf,doc,docx,jpg,jpeg,png',
+            'file_hint' => 'PDF, Word, or image file',
+            'thesis' => [
+                'visible' => true,
+                'required' => false,
+                'label' => 'في حاله إجراء الرساله خارج جامعة عين شمس يتم إحضار موافقة اداريه من الجهه التي سيتم فيها أجراء الرساله.',
+            ],
+            'research' => [
+                'visible' => true,
+                'required' => false,
+                'label' => 'في حاله إجراء الرساله خارج جامعة عين شمس يتم إحضار موافقة اداريه من الجهه التي سيتم فيها أجراء الرساله.',
+            ],
+        ],
+        'agreement_attachment' => [
+            'accept' => '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+            'mimes' => 'pdf,doc,docx,jpg,jpeg,png',
+            'file_hint' => 'PDF, Word, or image file',
+            'thesis' => [
+                'visible' => true,
+                'required' => true,
+                'label' => 'خطابات موافقة مجلس الدراسات بالقسم علي التسجيل ( خطاب بإسم أ.د/ وكيل الكليه أوخطاب بإسم أ.د/ رئيس لجنة اخلاقيات البحث العلمي) وذلك لطلاب الماجستير والدكتوراة فقط.',
+            ],
+            'research' => [
+                'visible' => false,
+                'required' => false,
+                'label' => '',
+            ],
+        ],
+        'animal_house_agreement' => [
+            'accept' => '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+            'mimes' => 'pdf,doc,docx,jpg,jpeg,png',
+            'file_hint' => 'PDF, Word, or image file',
+            'thesis' => [
+                'visible' => true,
+                'required' => true,
+                'label' => 'موافقة بيت الحيوان أو رئيس القسم العلمي على استضافة الباحث موضح بها عنوان البحث واسم الباحث الرئيسي بالغتين العربية والإنجليزية.',
+            ],
+            'research' => [
+                'visible' => true,
+                'required' => true,
+                'label' => 'موافقة بيت الحيوان أو رئيس القسم العلمي على استضافة الباحث موضح بها عنوان البحث واسم الباحث الرئيسي بالغتين العربية والإنجليزية.',
+            ],
+        ],
+        'conflict_interest_attachment' => [
+            'accept' => '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+            'mimes' => 'pdf,doc,docx,jpg,jpeg,png',
+            'file_hint' => 'PDF, Word, or image file',
+            'thesis' => [
+                'visible' => true,
+                'required' => true,
+                'label' => 'استمارة تضارب المصالح موقعة من كل الباحثين (من طالب الماجستير أو طالب الدكتوراة وكذلك من السادة أعضاء لجنة الإشراف في حالة رسائل الماجستير أو الدكتوراة، يؤكدون فيها موافقتهم على المشاركة في الدراسة المقترحة وبأنهم على دراية تامة بجميع المعلومات والإجراءات الخاصة ببروتوكول الدراسة).',
+            ],
+            'research' => [
+                'visible' => true,
+                'required' => true,
+                'label' => 'استمارة الموافقة على المشاركة في البحث موقعة من الباحث الرئيسي والباحثين المشاركين في حالة البحث الحر، (يؤكدون فيها موافقتهم على المشاركة في الدراسة المقترحة وبأنهم على دراية تامة بجميع المعلومات والإجراءات الخاصة ببروتوكول الدراسة).',
+            ],
+        ],
+        'renewal_request_attachment' => [
+            'accept' => '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+            'mimes' => 'pdf,doc,docx,jpg,jpeg,png',
+            'file_hint' => 'PDF, Word, or image file',
+            'thesis' => [
+                'visible' => true,
+                'required' => false,
+                'label' => 'فى حالة التقدم لطلب التجديد، يقدم الباحث الرئيسي أو المشرف الرئيسي على رسالة الماجستير أو الدكتوراة طلب التجديد موضحا به أسباب التجديد والذي يشمل تعديلات في البروتوكول أو اسماء الباحثين.',
+            ],
+            'research' => [
+                'visible' => true,
+                'required' => false,
+                'label' => 'فى حالة التقدم لطلب التجديد، يقدم الباحث الرئيسي أو المشرف الرئيسي على رسالة الماجستير أو الدكتوراة طلب التجديد موضحا به أسباب التجديد والذي يشمل تعديلات في البروتوكول أو اسماء الباحثين.',
+            ],
+        ],
+    ],
+
 ];

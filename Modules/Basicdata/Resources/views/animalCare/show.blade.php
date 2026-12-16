@@ -552,32 +552,31 @@
         <div class="panel iacuc-detail-panel">
             <div class="panel-heading">7. Attachments &amp; Payment</div>
             <div class="panel-body">
+                @php
+                    $attachmentProjectType = optional($application->researchDetail)->project_type === 'research' ? 'research' : 'thesis';
+                @endphp
                 <table class="table table-bordered iacuc-detail-table">
                     <tbody>
-                        <tr>
-                            <th>Research Protocol / Proposal</th>
-                            <td>
-                                @if($application->research_attachment)
-                                    <a href="{{ asset('storage/' . $application->research_attachment) }}" target="_blank" class="btn btn-primary btn-xs">
-                                        <i class="fa fa-download"></i> View / Download Protocol
-                                    </a>
-                                @else
-                                    N/A
-                                @endif
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>Supporting / Other Documents</th>
-                            <td>
-                                @if($application->other_attachment)
-                                    <a href="{{ asset('storage/' . $application->other_attachment) }}" target="_blank" class="btn btn-primary btn-xs">
-                                        <i class="fa fa-download"></i> View / Download Document
-                                    </a>
-                                @else
-                                    None uploaded
-                                @endif
-                            </td>
-                        </tr>
+                        @foreach(config('iacuc.attachments', []) as $fieldName => $attachment)
+                            @php
+                                $meta = $attachment[$attachmentProjectType] ?? $attachment['thesis'];
+                                $filePath = $application->{$fieldName} ?? null;
+                            @endphp
+                            @if(!empty($meta['visible']) || $filePath)
+                                <tr>
+                                    <th dir="rtl" style="text-align: right;">{{ $meta['label'] ?: ($attachment['thesis']['label'] ?? $fieldName) }}</th>
+                                    <td>
+                                        @if($filePath)
+                                            <a href="{{ asset('storage/' . $filePath) }}" target="_blank" class="btn btn-primary btn-xs">
+                                                <i class="fa fa-download"></i> View / Download Document
+                                            </a>
+                                        @else
+                                            None uploaded
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endif
+                        @endforeach
                         <tr>
                             <th>Selected Fee Amount</th>
                             <td><strong>{{ number_format((float) $application->amount, 2) }} EGP</strong></td>

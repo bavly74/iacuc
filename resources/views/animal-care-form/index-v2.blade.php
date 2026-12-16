@@ -306,10 +306,10 @@
                     </div>
 
                     <div class="form-group col-6 mb-3">
-                        <label>Type of the project *</label>
-                        <select data-required="true" class="form-control" name="project_type">
-                            <option value="thesis">Thesis</option>
-                            <option value="research">Research</option>
+                        <label for="project_type">Type of the project *</label>
+                        <select id="project_type" data-required="true" class="form-control" name="project_type">
+                            <option value="thesis" {{ old('project_type', 'thesis') === 'thesis' ? 'selected' : '' }}>Thesis</option>
+                            <option value="research" {{ old('project_type') === 'research' ? 'selected' : '' }}>Research</option>
                         </select>
                         @error('project_type')
                             <span class="text-danger">{{ $message }}</span>
@@ -1306,42 +1306,62 @@
             </div>
 
             <div class="form-step" data-step="9">
+                @php
+                    $selectedProjectType = old('project_type', 'thesis') === 'research' ? 'research' : 'thesis';
+                    $thesisAttachmentsHeading = 'المستندات المطلوبة للتقديم (ماجستير – دكتوراه) — Thesis';
+                    $researchAttachmentsHeading = 'فى حالة المقترح البحثى الحر — Research';
+                @endphp
                 <h2 class="mb-3">Attachments</h2>
                 <p>Upload supporting documents for your application. Documents already uploaded in earlier sections will be retained.</p>
 
-                <div class="iacuc-upload-grid">
-                    <div class="form-group iacuc-upload-card">
-                        <label for="iacuc_file_research_attachment">Research Protocol / Proposal *</label>
-                        <input
-                            type="file"
-                            class="form-control iacuc-upload"
-                            id="iacuc_file_research_attachment"
-                            name="research_attachment"
-                            accept=".pdf,.doc,.docx"
-                            data-required="true"
-                        >
-                        <small>Required — PDF or Word file</small>
-                        <div class="iacuc-file-list" aria-live="polite"></div>
-                        @error('research_attachment')
-                            <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
+                <div
+                    id="iacuc-attachments-type-notice"
+                    class="iacuc-review-notice iacuc-attachments-notice mb-3"
+                    dir="rtl"
+                    data-thesis-title="{{ $thesisAttachmentsHeading }}"
+                    data-research-title="{{ $researchAttachmentsHeading }}"
+                >
+                    {{ $selectedProjectType === 'research' ? $researchAttachmentsHeading : $thesisAttachmentsHeading }}
+                </div>
 
-                    <div class="form-group iacuc-upload-card">
-                        <label for="iacuc_file_other_attachment">Supporting / Other Documents (optional)</label>
-                        <input
-                            type="file"
-                            class="form-control iacuc-upload"
-                            id="iacuc_file_other_attachment"
-                            name="other_attachment"
-                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                <div class="iacuc-upload-grid">
+                    @foreach(config('iacuc.attachments', []) as $fieldName => $attachment)
+                        @php
+                            $thesisMeta = $attachment['thesis'];
+                            $researchMeta = $attachment['research'];
+                            $activeMeta = $selectedProjectType === 'research' ? $researchMeta : $thesisMeta;
+                            $isVisible = !empty($activeMeta['visible']);
+                            $isRequired = $isVisible && !empty($activeMeta['required']);
+                        @endphp
+                        <div
+                            class="form-group iacuc-upload-card{{ $isVisible ? '' : ' d-none' }}"
+                            data-attachment-card="{{ $fieldName }}"
+                            data-thesis-visible="{{ !empty($thesisMeta['visible']) ? '1' : '0' }}"
+                            data-research-visible="{{ !empty($researchMeta['visible']) ? '1' : '0' }}"
+                            data-thesis-required="{{ !empty($thesisMeta['required']) ? '1' : '0' }}"
+                            data-research-required="{{ !empty($researchMeta['required']) ? '1' : '0' }}"
+                            data-thesis-label="{{ $thesisMeta['label'] }}"
+                            data-research-label="{{ $researchMeta['label'] }}"
+                            data-file-hint="{{ $attachment['file_hint'] }}"
                         >
-                        <small>Optional — PDF, Word, or image file</small>
-                        <div class="iacuc-file-list" aria-live="polite"></div>
-                        @error('other_attachment')
-                            <span class="text-danger">{{ $message }}</span>
-                        @enderror
-                    </div>
+                            <label for="iacuc_file_{{ $fieldName }}" class="iacuc-attachment-label" dir="rtl">
+                                <span class="iacuc-attachment-label-text">{{ $activeMeta['label'] }}</span><span class="iacuc-attachment-required-mark text-danger">{{ $isRequired ? ' *' : '' }}</span>
+                            </label>
+                            <input
+                                type="file"
+                                class="form-control iacuc-upload"
+                                id="iacuc_file_{{ $fieldName }}"
+                                name="{{ $fieldName }}"
+                                accept="{{ $attachment['accept'] }}"
+                                @if($isRequired) data-required="true" @endif
+                            >
+                            <small class="iacuc-attachment-hint">{{ $isRequired ? 'Required' : 'Optional' }} — {{ $attachment['file_hint'] }}</small>
+                            <div class="iacuc-file-list" aria-live="polite"></div>
+                            @error($fieldName)
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    @endforeach
                 </div>
 
                 <button type="button" class="btn btn-secondary prev-step">Previous</button>
