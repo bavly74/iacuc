@@ -110,12 +110,16 @@ return [
             'thesis' => [
                 'visible' => true,
                 'required' => true,
-                'label' => 'صوره من البروتوكول انجليزي وعربي ( موقعه من المشرفين ) ويجب عدم وضع اي اختصارات في عنوان البحث.',
+                'title' => 'Research Protocol',
+                'description' => 'A copy of the research protocol in both English and Arabic, signed by the supervisors. The research title must not contain any abbreviations.',
+                'label' => 'Research Protocol: A copy of the research protocol in both English and Arabic, signed by the supervisors. The research title must not contain any abbreviations.',
             ],
             'research' => [
                 'visible' => true,
                 'required' => true,
-                'label' => 'صوره من البحث ( يشمل صفحة العنوان وجميع اسماء الباحثين المشاركين ) ويجب عدم وضع اي اختصارات في عنوان البحث.',
+                'title' => 'Research Proposal',
+                'description' => 'A copy of the research proposal (including the title page and the names of all participating researchers). The research title must not contain any abbreviations.',
+                'label' => 'Research Proposal: A copy of the research proposal (including the title page and the names of all participating researchers). The research title must not contain any abbreviations.',
             ],
         ],
         'previous_agreement_attachment' => [
@@ -125,12 +129,16 @@ return [
             'thesis' => [
                 'visible' => true,
                 'required' => true,
-                'label' => 'أى موافقات سابقة من لجان اخلاقيات البحث العلمى بالداخل او الخارج',
+                'title' => 'Prior Ethics Approvals',
+                'description' => 'Any prior approvals obtained from domestic or international Research Ethics Committees.',
+                'label' => 'Prior Ethics Approvals: Any prior approvals obtained from domestic or international Research Ethics Committees.',
             ],
             'research' => [
                 'visible' => true,
                 'required' => false,
-                'label' => 'أى موافقات سابقة من لجان اخلاقيات البحث العلمى بالداخل او الخارج (فى حالة التجديد)',
+                'title' => 'Prior Ethics Approvals',
+                'description' => 'Any prior approvals obtained from domestic or international Research Ethics Committees (in the case of a renewal).',
+                'label' => 'Prior Ethics Approvals: Any prior approvals obtained from domestic or international Research Ethics Committees (in the case of a renewal).',
             ],
         ],
         'outside_asu_agreement_attachment' => [
@@ -140,12 +148,16 @@ return [
             'thesis' => [
                 'visible' => true,
                 'required' => false,
-                'label' => 'في حاله إجراء الرساله خارج جامعة عين شمس يتم إحضار موافقة اداريه من الجهه التي سيتم فيها أجراء الرساله.',
+                'title' => 'External Administrative Approval',
+                'description' => 'If the thesis is to be conducted outside Ain Shams University, an administrative approval letter from the external institution where the research will take place.',
+                'label' => 'External Administrative Approval: If the thesis is to be conducted outside Ain Shams University, an administrative approval letter from the external institution where the research will take place.',
             ],
             'research' => [
                 'visible' => true,
                 'required' => false,
-                'label' => 'في حاله إجراء الرساله خارج جامعة عين شمس يتم إحضار موافقة اداريه من الجهه التي سيتم فيها أجراء الرساله.',
+                'title' => 'External Administrative Approval',
+                'description' => 'If the research is to be conducted outside Ain Shams University, an administrative approval letter from the external institution where the study will take place.',
+                'label' => 'External Administrative Approval: If the research is to be conducted outside Ain Shams University, an administrative approval letter from the external institution where the study will take place.',
             ],
         ],
         'agreement_attachment' => [
@@ -155,11 +167,15 @@ return [
             'thesis' => [
                 'visible' => true,
                 'required' => true,
-                'label' => 'خطابات موافقة مجلس الدراسات بالقسم علي التسجيل ( خطاب بإسم أ.د/ وكيل الكليه أوخطاب بإسم أ.د/ رئيس لجنة اخلاقيات البحث العلمي) وذلك لطلاب الماجستير والدكتوراة فقط.',
+                'title' => 'Department Council Approval',
+                'description' => 'Official approval letters from the Department\'s Postgraduate Studies Council confirming registration (addressed to either the Vice Dean of the Faculty or the Chair of the Research Ethics Committee). This applies to Master\'s and PhD students only.',
+                'label' => 'Department Council Approval: Official approval letters from the Department\'s Postgraduate Studies Council confirming registration (addressed to either the Vice Dean of the Faculty or the Chair of the Research Ethics Committee). This applies to Master\'s and PhD students only.',
             ],
             'research' => [
                 'visible' => false,
                 'required' => false,
+                'title' => '',
+                'description' => '',
                 'label' => '',
             ],
         ],
@@ -170,12 +186,16 @@ return [
             'thesis' => [
                 'visible' => true,
                 'required' => true,
-                'label' => 'موافقة بيت الحيوان أو رئيس القسم العلمي على استضافة الباحث موضح بها عنوان البحث واسم الباحث الرئيسي بالغتين العربية والإنجليزية.',
+                'title' => 'Hosting Approval',
+                'description' => 'Approval from the Animal Facility (Animal House) or the Head of the Academic Department agreeing to host the researcher, clearly stating the research title and the name of the Principal Investigator in both Arabic and English.',
+                'label' => 'Hosting Approval: Approval from the Animal Facility (Animal House) or the Head of the Academic Department agreeing to host the researcher, clearly stating the research title and the name of the Principal Investigator in both Arabic and English.',
             ],
             'research' => [
                 'visible' => true,
                 'required' => true,
-                'label' => 'موافقة بيت الحيوان أو رئيس القسم العلمي على استضافة الباحث موضح بها عنوان البحث واسم الباحث الرئيسي بالغتين العربية والإنجليزية.',
+                'title' => 'Hosting Approval',
+                'description' => 'Approval from the Animal Facility (Animal House) or the Head of the Academic Department agreeing to host the researcher, clearly stating the research title and the name of the Principal Investigator in both Arabic and English.',
+                'label' => 'Hosting Approval: Approval from the Animal Facility (Animal House) or the Head of the Academic Department agreeing to host the researcher, clearly stating the research title and the name of the Principal Investigator in both Arabic and English.',
             ],
         ],
         'conflict_interest_attachment' => [
@@ -185,12 +205,16 @@ return [
             'thesis' => [
                 'visible' => true,
                 'required' => true,
-                'label' => 'استمارة تضارب المصالح موقعة من كل الباحثين (من طالب الماجستير أو طالب الدكتوراة وكذلك من السادة أعضاء لجنة الإشراف في حالة رسائل الماجستير أو الدكتوراة، يؤكدون فيها موافقتهم على المشاركة في الدراسة المقترحة وبأنهم على دراية تامة بجميع المعلومات والإجراءات الخاصة ببروتوكول الدراسة).',
+                'title' => 'Conflict of Interest Form',
+                'description' => 'A Conflict of Interest form signed by all researchers (including the Master\'s or PhD candidate and all members of the supervisory committee), confirming their agreement to participate in the proposed study and their full awareness of all protocol details and procedures.',
+                'label' => 'Conflict of Interest Form: A Conflict of Interest form signed by all researchers (including the Master\'s or PhD candidate and all members of the supervisory committee), confirming their agreement to participate in the proposed study and their full awareness of all protocol details and procedures.',
             ],
             'research' => [
                 'visible' => true,
                 'required' => true,
-                'label' => 'استمارة الموافقة على المشاركة في البحث موقعة من الباحث الرئيسي والباحثين المشاركين في حالة البحث الحر، (يؤكدون فيها موافقتهم على المشاركة في الدراسة المقترحة وبأنهم على دراية تامة بجميع المعلومات والإجراءات الخاصة ببروتوكول الدراسة).',
+                'title' => 'Participation Consent Form',
+                'description' => 'A Research Participation Consent Form signed by the Principal Investigator and all co-investigators, confirming their agreement to participate in the proposed study and their full awareness of all protocol details and procedures.',
+                'label' => 'Participation Consent Form: A Research Participation Consent Form signed by the Principal Investigator and all co-investigators, confirming their agreement to participate in the proposed study and their full awareness of all protocol details and procedures.',
             ],
         ],
         'renewal_request_attachment' => [
@@ -200,12 +224,16 @@ return [
             'thesis' => [
                 'visible' => true,
                 'required' => false,
-                'label' => 'فى حالة التقدم لطلب التجديد، يقدم الباحث الرئيسي أو المشرف الرئيسي على رسالة الماجستير أو الدكتوراة طلب التجديد موضحا به أسباب التجديد والذي يشمل تعديلات في البروتوكول أو اسماء الباحثين.',
+                'title' => 'Renewal Request (if applicable)',
+                'description' => 'In the case of a renewal application, a formal renewal request submitted by the Principal Investigator or the main thesis supervisor, stating the reasons for renewal, including any modifications to the protocol or changes in the list of researchers.',
+                'label' => 'Renewal Request (if applicable): In the case of a renewal application, a formal renewal request submitted by the Principal Investigator or the main thesis supervisor, stating the reasons for renewal, including any modifications to the protocol or changes in the list of researchers.',
             ],
             'research' => [
                 'visible' => true,
                 'required' => false,
-                'label' => 'فى حالة التقدم لطلب التجديد، يقدم الباحث الرئيسي أو المشرف الرئيسي على رسالة الماجستير أو الدكتوراة طلب التجديد موضحا به أسباب التجديد والذي يشمل تعديلات في البروتوكول أو اسماء الباحثين.',
+                'title' => 'Renewal Request (if applicable)',
+                'description' => 'In the case of a renewal application, a formal renewal request submitted by the Principal Investigator, stating the reasons for renewal, including any modifications to the protocol or changes in the list of researchers.',
+                'label' => 'Renewal Request (if applicable): In the case of a renewal application, a formal renewal request submitted by the Principal Investigator, stating the reasons for renewal, including any modifications to the protocol or changes in the list of researchers.',
             ],
         ],
     ],

@@ -563,8 +563,22 @@
                                 $filePath = $application->{$fieldName} ?? null;
                             @endphp
                             @if(!empty($meta['visible']) || $filePath)
+                                @php
+                                    $displayMeta = !empty($meta['label']) ? $meta : ($attachment['thesis'] ?? []);
+                                    $displayTitle = $displayMeta['title'] ?? '';
+                                    $displayDescription = $displayMeta['description'] ?? ($displayMeta['label'] ?? $fieldName);
+                                @endphp
                                 <tr>
-                                    <th dir="rtl" style="text-align: right;">{{ $meta['label'] ?: ($attachment['thesis']['label'] ?? $fieldName) }}</th>
+                                    <th>
+                                        @if($displayTitle)
+                                            <strong>{{ $displayTitle }}</strong>
+                                            @if($displayDescription)
+                                                <div style="font-weight: 400; font-size: 12px; color: #526475; margin-top: 4px;">{{ $displayDescription }}</div>
+                                            @endif
+                                        @else
+                                            {{ $displayDescription }}
+                                        @endif
+                                    </th>
                                     <td>
                                         @if($filePath)
                                             <a href="{{ asset('storage/' . $filePath) }}" target="_blank" class="btn btn-primary btn-xs">

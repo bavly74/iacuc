@@ -1308,8 +1308,8 @@
             <div class="form-step" data-step="9">
                 @php
                     $selectedProjectType = old('project_type', 'thesis') === 'research' ? 'research' : 'thesis';
-                    $thesisAttachmentsHeading = 'المستندات المطلوبة للتقديم (ماجستير – دكتوراه) — Thesis';
-                    $researchAttachmentsHeading = 'فى حالة المقترح البحثى الحر — Research';
+                    $thesisAttachmentsHeading = "Required Documents for Application — Master's and PhD Theses";
+                    $researchAttachmentsHeading = 'Required Documents for Application — Independent Research Proposals (Research articles)';
                 @endphp
                 <h2 class="mb-3">Attachments</h2>
                 <p>Upload supporting documents for your application. Documents already uploaded in earlier sections will be retained.</p>
@@ -1317,7 +1317,7 @@
                 <div
                     id="iacuc-attachments-type-notice"
                     class="iacuc-review-notice iacuc-attachments-notice mb-3"
-                    dir="rtl"
+                    dir="ltr"
                     data-thesis-title="{{ $thesisAttachmentsHeading }}"
                     data-research-title="{{ $researchAttachmentsHeading }}"
                 >
@@ -1332,6 +1332,8 @@
                             $activeMeta = $selectedProjectType === 'research' ? $researchMeta : $thesisMeta;
                             $isVisible = !empty($activeMeta['visible']);
                             $isRequired = $isVisible && !empty($activeMeta['required']);
+                            $activeTitle = $activeMeta['title'] ?? '';
+                            $activeDescription = $activeMeta['description'] ?? ($activeMeta['label'] ?? '');
                         @endphp
                         <div
                             class="form-group iacuc-upload-card{{ $isVisible ? '' : ' d-none' }}"
@@ -1340,12 +1342,16 @@
                             data-research-visible="{{ !empty($researchMeta['visible']) ? '1' : '0' }}"
                             data-thesis-required="{{ !empty($thesisMeta['required']) ? '1' : '0' }}"
                             data-research-required="{{ !empty($researchMeta['required']) ? '1' : '0' }}"
+                            data-thesis-title="{{ $thesisMeta['title'] ?? '' }}"
+                            data-research-title="{{ $researchMeta['title'] ?? '' }}"
+                            data-thesis-description="{{ $thesisMeta['description'] ?? ($thesisMeta['label'] ?? '') }}"
+                            data-research-description="{{ $researchMeta['description'] ?? ($researchMeta['label'] ?? '') }}"
                             data-thesis-label="{{ $thesisMeta['label'] }}"
                             data-research-label="{{ $researchMeta['label'] }}"
                             data-file-hint="{{ $attachment['file_hint'] }}"
                         >
-                            <label for="iacuc_file_{{ $fieldName }}" class="iacuc-attachment-label" dir="rtl">
-                                <span class="iacuc-attachment-label-text">{{ $activeMeta['label'] }}</span><span class="iacuc-attachment-required-mark text-danger">{{ $isRequired ? ' *' : '' }}</span>
+                            <label for="iacuc_file_{{ $fieldName }}" class="iacuc-attachment-label" dir="ltr">
+                                <strong class="iacuc-attachment-label-title">{{ $activeTitle ? $activeTitle . ':' : '' }}</strong> <span class="iacuc-attachment-label-text">{{ $activeDescription }}</span><span class="iacuc-attachment-required-mark text-danger">{{ $isRequired ? ' *' : '' }}</span>
                             </label>
                             <input
                                 type="file"

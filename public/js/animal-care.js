@@ -558,12 +558,14 @@ function syncAttachmentsByProjectType() {
         var $card = $(this);
         var isVisible = $card.attr('data-' + projectType + '-visible') === '1';
         var isRequired = isVisible && $card.attr('data-' + projectType + '-required') === '1';
-        var labelText = $card.attr('data-' + projectType + '-label') || '';
+        var labelTitle = $card.attr('data-' + projectType + '-title') || '';
+        var labelDescription = $card.attr('data-' + projectType + '-description') || $card.attr('data-' + projectType + '-label') || '';
         var fileHint = $card.attr('data-file-hint') || '';
         var $input = $card.find('input[type="file"]');
 
         $card.toggleClass('d-none', !isVisible);
-        $card.find('.iacuc-attachment-label-text').text(labelText);
+        $card.find('.iacuc-attachment-label-title').text(labelTitle ? labelTitle + ':' : '');
+        $card.find('.iacuc-attachment-label-text').text(labelDescription);
         $card.find('.iacuc-attachment-required-mark').text(isRequired ? ' *' : '');
         $card.find('.iacuc-attachment-hint').text((isRequired ? 'Required' : 'Optional') + ' — ' + fileHint);
 
